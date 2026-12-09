@@ -3,8 +3,9 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
   ];
-  
+   
   home.username = "eren";
   home.homeDirectory = "/home/eren";
 
@@ -12,7 +13,6 @@
 
   home.packages = with pkgs; [
     firefox
-    nautilus
     discord
     git
     btop
@@ -36,9 +36,9 @@
     file-roller
     mpvpaper
     fastfetch
-
+    neovim
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-  
+    nushell
   ];
 
   home.file."Pictures/Screenshots/.keep".text = "";
@@ -50,6 +50,113 @@
       background_opacity = "0.5";
       cursor_trail = 3;
       cursor_trail_decay = "0.1 0.4";
+    };
+  };
+
+  programs.yazi = {
+    enable = true;
+
+    enableFishIntegration = true;
+    
+    settings = {
+      mgr = {
+        show_hidden = true;
+        sort_by = "natural";
+        sort_dir_first = true;
+      };
+    };
+
+    keymap.mgr.prepend_keymap = [
+  # sudo cp/mv
+  {
+    on = [ "R" "p" "p" ];
+    run = "plugin sudo -- paste";
+    desc = "sudo paste";
+  }
+
+  # sudo cp/mv --force
+  {
+    on = [ "R" "P" ];
+    run = "plugin sudo -- paste --force";
+    desc = "sudo paste";
+  }
+
+  # sudo mv
+  {
+    on = [ "R" "r" ];
+    run = "plugin sudo -- rename";
+    desc = "sudo rename/bulk-rename";
+  }
+
+  # sudo ln -s (absolute-path)
+  {
+    on = [ "R" "p" "l" ];
+    run = "plugin sudo -- link";
+    desc = "sudo link";
+  }
+
+  # sudo ln -s (relative-path)
+  {
+    on = [ "R" "p" "r" ];
+    run = "plugin sudo -- link --relative";
+    desc = "sudo link relative path";
+  }
+
+  # sudo ln
+  {
+    on = [ "R" "p" "L" ];
+    run = "plugin sudo -- hardlink";
+    desc = "sudo hardlink";
+  }
+
+  # sudo touch/mkdir
+  {
+    on = [ "R" "a" ];
+    run = "plugin sudo -- create";
+    desc = "sudo create";
+  }
+
+  # sudo trash
+  {
+    on = [ "R" "d" ];
+    run = "plugin sudo -- remove";
+    desc = "sudo trash";
+  }
+
+  # sudo delete permanently
+  {
+    on = [ "R" "D" ];
+    run = "plugin sudo -- remove --permanently";
+    desc = "sudo delete";
+  }
+
+  # sudo chmod
+  {
+    on = [ "R" "m" ];
+    run = "plugin sudo -- chmod";
+    desc = "sudo chmod";
+  }
+
+  {
+    on = [ "E" ];
+    run = "shell --block -- sudo nano -- %h";
+    desc = "Edit file as root";
+    for = "unix";
+  }
+];
+
+    plugins = with pkgs.yaziPlugins; {
+      inherit sudo;
+    };
+  };
+
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        view_mode = "grid";
+        show_hidden = false;
+      };
     };
   };
 

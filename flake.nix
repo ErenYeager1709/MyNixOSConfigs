@@ -22,6 +22,7 @@
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
     hydration-notifier.url = "git+https://tangled.org/tobinio.dev/hydration-notifier";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {
@@ -35,6 +36,7 @@
 	inputs.nix-flatpak.nixosModules.nix-flatpak
 	inputs.noctalia.nixosModules.default
 	inputs.noctalia-greeter.nixosModules.default
+	inputs.luciole.nixosModules.default
 	inputs.home-manager.nixosModules.home-manager
       ];
     };
